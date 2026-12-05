@@ -156,7 +156,7 @@ h2 {
   opacity: 0.7;
 }
 
-.segmented button:hover {
+.segmented button:hover:not([aria-checked="true"]) {
   color: var(--text);
 }
 

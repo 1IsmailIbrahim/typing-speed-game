@@ -108,14 +108,18 @@ kbd {
   padding: 8px 20px 48px;
 }
 
-.levels {
+.settings {
   display: flex;
+  flex-wrap: wrap;
   align-items: center;
   justify-content: space-between;
-  gap: 12px;
+  gap: 10px;
 }
 
-.levels-label,
+.segmented[hidden] {
+  display: none;
+}
+
 h2 {
   color: var(--muted);
   font-size: 12px;
@@ -160,6 +164,11 @@ h2 {
   background: var(--amber);
   color: var(--bg);
   font-weight: 700;
+}
+
+body:not([data-game-mode="classic"]) .classic-only,
+body[data-game-mode="classic"] .not-classic {
+  display: none;
 }
 
 .is-playing .segmented {
@@ -208,8 +217,8 @@ h2 {
 
 .stage-top {
   display: flex;
-  justify-content: space-between;
-  gap: 10px;
+  flex-wrap: wrap;
+  gap: 8px;
 }
 
 .chip {
@@ -364,8 +373,9 @@ h2 {
 }
 
 .finish-score span {
+  margin-left: 8px;
   color: var(--muted);
-  font-size: 0.45em;
+  font-size: 0.3em;
   font-weight: 500;
 }
 
@@ -373,6 +383,133 @@ h2 {
   max-width: 36ch;
   color: var(--muted);
   line-height: 1.6;
+}
+
+/* timed and quote text */
+
+.play-stream {
+  position: relative;
+  width: 100%;
+}
+
+.stream {
+  width: 100%;
+  height: calc(3 * 1.7em);
+  overflow: hidden;
+  font-size: clamp(19px, 3.2vw, 26px);
+  line-height: 1.7;
+  text-align: left;
+  cursor: text;
+  mask-image: linear-gradient(to bottom, #000 70%, transparent);
+}
+
+.stream-inner {
+  transition: transform 0.15s ease-out;
+}
+
+.stream .w {
+  display: inline-block;
+  white-space: pre;
+}
+
+.stream .c {
+  position: relative;
+  color: #5c5b63;
+  border-radius: 3px;
+}
+
+.stream .c.ok {
+  color: var(--text);
+}
+
+.stream .c.bad {
+  color: var(--red);
+  background: rgba(255, 107, 91, 0.12);
+}
+
+.stream .c.bad-space {
+  box-shadow: inset 0 -3px 0 var(--red);
+}
+
+.stream .c.caret::before {
+  content: "";
+  position: absolute;
+  left: -1px;
+  top: 0.2em;
+  bottom: 0.2em;
+  width: 2.5px;
+  border-radius: 2px;
+  background: var(--amber);
+  animation: blink 1s steps(1) infinite;
+}
+
+.is-playing .stream .c.caret::before {
+  animation: none;
+}
+
+@keyframes blink {
+  50% {
+    opacity: 0;
+  }
+}
+
+.stream-input {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  pointer-events: none;
+}
+
+.focus-note {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  margin: 0;
+  border-radius: 12px;
+  background: rgba(26, 26, 31, 0.85);
+  color: var(--muted);
+  font-size: 14px;
+  cursor: pointer;
+}
+
+.focus-note[hidden] {
+  display: none;
+}
+
+.finish-stats {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 10px;
+  width: min(100%, 520px);
+  margin: 0;
+}
+
+.finish-stats div {
+  display: flex;
+  flex-direction: column-reverse;
+  padding: 12px 8px;
+  border-radius: 12px;
+  background: var(--panel-2);
+}
+
+.finish-stats dt {
+  color: var(--muted);
+  font-size: 11px;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.finish-stats dd {
+  margin: 0 0 2px;
+  font-size: 22px;
+  font-weight: 800;
+}
+
+@media (max-width: 480px) {
+  .finish-stats {
+    grid-template-columns: repeat(2, 1fr);
+  }
 }
 
 /* upcoming and history */
@@ -418,7 +555,7 @@ h2 {
 
 .history-list li {
   display: grid;
-  grid-template-columns: 64px 1fr auto auto;
+  grid-template-columns: 110px 1fr auto auto;
   align-items: center;
   gap: 14px;
   font-size: 13px;
@@ -457,10 +594,15 @@ h2 {
   text-align: right;
 }
 
-@media (max-width: 480px) {
-  .levels {
+@media (max-width: 560px) {
+  .settings {
     flex-direction: column;
     align-items: stretch;
+  }
+
+  .stage-top .chip {
+    padding: 5px 10px;
+    font-size: 12px;
   }
 
   .segmented button {
@@ -470,7 +612,7 @@ h2 {
   }
 
   .history-list li {
-    grid-template-columns: 56px 1fr auto;
+    grid-template-columns: 96px 1fr auto;
   }
 
   .h-date {
@@ -495,4 +637,9 @@ h2 {
     scrollbar-width: thin;
     scrollbar-color: #3a3a42 transparent;
   }
+}
+
+.play-hint {
+  margin-top: 18px;
+  text-align: center;
 }

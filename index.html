@@ -3,7 +3,7 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <meta name="description" content="A typing speed game: type each word before the clock runs out." />
+    <meta name="description" content="A typing speed game with classic, timed and quote modes, live WPM and accuracy." />
     <title>Typing Speed Test</title>
     <link rel="icon" href="favicon.svg" type="image/svg+xml" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -14,46 +14,75 @@
   <body>
     <header class="bar">
       <a class="logo" href="./"><span class="logo-caret">&gt;</span>type<span class="logo-dim">/</span>speed</a>
-      <div class="best" title="Best score on this device">best <strong class="best-value">–</strong></div>
+      <div class="best" title="Personal best for this mode">best <strong class="best-value">–</strong></div>
     </header>
 
     <main class="wrap">
-      <section class="levels" aria-label="Level">
-        <span class="levels-label">level</span>
-        <div class="segmented" role="radiogroup">
+      <section class="settings" aria-label="Game settings">
+        <div class="segmented" role="radiogroup" aria-label="Mode">
+          <button type="button" role="radio" data-mode="classic">classic</button>
+          <button type="button" role="radio" data-mode="timed">timed</button>
+          <button type="button" role="radio" data-mode="quote">quote</button>
+        </div>
+        <div class="segmented sub" role="radiogroup" aria-label="Option" data-for="classic">
           <button type="button" role="radio" data-level="Easy">easy<small>5s</small></button>
           <button type="button" role="radio" data-level="Normal">normal<small>3s</small></button>
           <button type="button" role="radio" data-level="Hard">hard<small>2s</small></button>
         </div>
+        <div class="segmented sub" role="radiogroup" aria-label="Duration" data-for="timed">
+          <button type="button" role="radio" data-duration="15">15s</button>
+          <button type="button" role="radio" data-duration="30">30s</button>
+          <button type="button" role="radio" data-duration="60">60s</button>
+        </div>
+        <div class="segmented sub" role="radiogroup" aria-label="Quote length" data-for="quote">
+          <button type="button" role="radio" data-length="short">short</button>
+          <button type="button" role="radio" data-length="long">long</button>
+        </div>
       </section>
 
-      <section class="stage" aria-live="polite">
+      <section class="stage">
         <div class="timer" aria-hidden="true"><span class="timer-fill"></span></div>
 
         <div class="stage-top">
           <span class="chip">time <strong class="time">0</strong>s</span>
-          <span class="chip">score <strong class="got">0</strong> / <span class="total">0</span></span>
+          <span class="chip">wpm <strong class="wpm">0</strong></span>
+          <span class="chip">acc <strong class="acc">100</strong>%</span>
+          <span class="chip classic-only">score <strong class="got">0</strong> / <span class="total">0</span></span>
+          <span class="chip not-classic">streak <strong class="streak">0</strong></span>
         </div>
 
         <div class="intro">
-          <p class="intro-text">
-            You get <strong class="seconds">3</strong> seconds per word on <strong class="lvl">normal</strong>. The first word gets 3 extra.
-          </p>
+          <p class="intro-text"></p>
           <button type="button" class="start">start typing <kbd>enter</kbd></button>
         </div>
 
-        <div class="play" hidden>
+        <div class="play play-classic" hidden>
           <div class="the-word" aria-label="Word to type"></div>
           <label class="prompt">
             <span aria-hidden="true">&gt;</span>
             <input type="text" class="input" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" aria-label="Type the word" />
           </label>
-          <p class="hint">no pasting. <kbd>esc</kbd> to quit</p>
         </div>
+
+        <div class="play play-stream" hidden>
+          <div class="stream" aria-label="Text to type">
+            <div class="stream-inner"></div>
+          </div>
+          <input type="text" class="stream-input" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" aria-label="Type the text" />
+          <p class="focus-note" hidden>click here or press any key to keep typing</p>
+        </div>
+
+        <p class="hint play-hint" hidden>no pasting · <kbd>tab</kbd> restart · <kbd>esc</kbd> quit</p>
 
         <div class="finish" hidden>
           <p class="finish-tag"></p>
-          <p class="finish-score"><strong class="finish-got">0</strong><span>/<span class="finish-total">0</span></span></p>
+          <p class="finish-score"><strong class="finish-wpm">0</strong><span>wpm</span></p>
+          <dl class="finish-stats">
+            <div><dt>accuracy</dt><dd class="f-acc">0%</dd></div>
+            <div><dt class="f-label">words</dt><dd class="f-words">0</dd></div>
+            <div><dt>best streak</dt><dd class="f-streak">0</dd></div>
+            <div><dt>errors</dt><dd class="f-errors">0</dd></div>
+          </dl>
           <p class="finish-text"></p>
           <button type="button" class="again">play again <kbd>enter</kbd></button>
         </div>

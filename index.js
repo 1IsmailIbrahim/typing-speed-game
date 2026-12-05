@@ -52,6 +52,8 @@ const settings = {
 // one object holds the whole round, so a restart is just a new object
 let run = null;
 let frame = 0;
+// short pause after a run ends so a key still being typed doesn't restart it
+let calmUntil = 0;
 
 const variant = () => (settings.mode === "classic" ? settings.level.toLowerCase() : settings.mode === "timed" ? `${settings.duration}s` : settings.length);
 const modeKey = () => `${settings.mode}-${variant()}`;
@@ -430,7 +432,14 @@ function finish(completed) {
   renderHistory();
   showBest();
   show("finish");
-  el.again.focus();
+  calmUntil = performance.now() + 700;
+  el.streamInput.blur();
+  el.input.blur();
+  el.again.disabled = true;
+  setTimeout(() => {
+    el.again.disabled = false;
+    if (!run?.active) el.again.focus();
+  }, 700);
 }
 
 const bests = () => JSON.parse(localStorage.getItem("typing-bests") || "{}");
@@ -486,7 +495,7 @@ document.addEventListener("keydown", (e) => {
     start();
   } else if (e.key === "Escape" && run?.active) {
     idle();
-  } else if (e.key === "Enter" && !run?.active && !e.target.closest(".start, .again")) {
+  } else if (e.key === "Enter" && !run?.active && !e.target.closest(".start, .again") && performance.now() > calmUntil) {
     e.preventDefault();
     start();
   } else if (run?.active && settings.mode !== "classic" && document.activeElement !== el.streamInput && e.key.length === 1 && !e.ctrlKey && !e.metaKey) {

@@ -612,7 +612,8 @@ body[data-game-mode="classic"] .not-classic {
   }
 
   .history-list li {
-    grid-template-columns: 96px 1fr auto;
+    grid-template-columns: 116px 1fr auto;
+    gap: 10px;
   }
 
   .h-date {

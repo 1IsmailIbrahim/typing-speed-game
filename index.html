@@ -3,36 +3,73 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content="A typing speed game: type each word before the clock runs out." />
     <title>Typing Speed Test</title>
+    <link rel="icon" href="favicon.svg" type="image/svg+xml" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;700;800&display=swap" rel="stylesheet" />
     <link rel="stylesheet" href="index.css" />
   </head>
   <body>
-    <div class="game">
-      <div class="name">Typing Speed Test Game</div>
-      <div class="container">
-        <select class="selection">
-          <option>Easy</option>
-          <option>Normal</option>
-          <option>Hard</option>
-        </select>
-        <div class="message">
-          You Are Playing On
-          <span class="lvl"></span> Level & You Have
-          <span class="seconds"></span> Seconds To Type The Word
+    <header class="bar">
+      <a class="logo" href="./"><span class="logo-caret">&gt;</span>type<span class="logo-dim">/</span>speed</a>
+      <div class="best" title="Best score on this device">best <strong class="best-value">–</strong></div>
+    </header>
+
+    <main class="wrap">
+      <section class="levels" aria-label="Level">
+        <span class="levels-label">level</span>
+        <div class="segmented" role="radiogroup">
+          <button type="button" role="radio" data-level="Easy">easy<small>5s</small></button>
+          <button type="button" role="radio" data-level="Normal">normal<small>3s</small></button>
+          <button type="button" role="radio" data-level="Hard">hard<small>2s</small></button>
         </div>
-        <div class="start">Start Playing</div>
-        <div class="the-word"></div>
-        <input type="text" class="input" />
+      </section>
+
+      <section class="stage" aria-live="polite">
+        <div class="timer" aria-hidden="true"><span class="timer-fill"></span></div>
+
+        <div class="stage-top">
+          <span class="chip">time <strong class="time">0</strong>s</span>
+          <span class="chip">score <strong class="got">0</strong> / <span class="total">0</span></span>
+        </div>
+
+        <div class="intro">
+          <p class="intro-text">
+            You get <strong class="seconds">3</strong> seconds per word on <strong class="lvl">normal</strong>. The first word gets 3 extra.
+          </p>
+          <button type="button" class="start">start typing <kbd>enter</kbd></button>
+        </div>
+
+        <div class="play" hidden>
+          <div class="the-word" aria-label="Word to type"></div>
+          <label class="prompt">
+            <span aria-hidden="true">&gt;</span>
+            <input type="text" class="input" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" aria-label="Type the word" />
+          </label>
+          <p class="hint">no pasting. <kbd>esc</kbd> to quit</p>
+        </div>
+
+        <div class="finish" hidden>
+          <p class="finish-tag"></p>
+          <p class="finish-score"><strong class="finish-got">0</strong><span>/<span class="finish-total">0</span></span></p>
+          <p class="finish-text"></p>
+          <button type="button" class="again">play again <kbd>enter</kbd></button>
+        </div>
+      </section>
+
+      <section class="upcoming" aria-label="Upcoming words">
+        <h2>up next</h2>
         <div class="upcoming-words"></div>
-        <div class="control">
-          <div class="time">Time Left: <span></span> Seconds</div>
-          <div class="score">
-            Score: <span class="got">0</span> From <span class="total"></span>
-          </div>
-        </div>
-        <div class="finish"></div>
-      </div>
-    </div>
+      </section>
+
+      <section class="history" aria-label="Recent games">
+        <h2>recent games</h2>
+        <ol class="history-list"></ol>
+      </section>
+    </main>
+
     <script src="index.js"></script>
   </body>
 </html>
